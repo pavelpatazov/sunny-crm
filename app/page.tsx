@@ -20,9 +20,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-neutral-100 p-6 text-neutral-800">
-      <h1 className="mb-6 text-3xl font-bold text-neutral-900">
-        Workboard
-      </h1>
+      <h1 className="mb-6 text-3xl font-bold text-neutral-900">Workboard</h1>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <Column title="Просрочени" tasks={overdue} />
@@ -30,16 +28,13 @@ export default function Home() {
         <Column title="Предстоящи" tasks={upcoming} />
       </div>
 
-      {/* Tooltip + бутон */}
       <div className="fixed bottom-6 right-6 flex flex-col items-end gap-3">
         {isEmpty && (
           <div className="relative">
             <div className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-800 shadow-sm">
               Създай първия си клиент
             </div>
-
-            {/* стрелка */}
-            <div className="absolute bottom-[-6px] right-6 h-3 w-3 rotate-45 bg-white border-r border-b border-neutral-200"></div>
+            <div className="absolute bottom-[-6px] right-6 h-3 w-3 rotate-45 border-b border-r border-neutral-200 bg-white" />
           </div>
         )}
 
@@ -51,7 +46,6 @@ export default function Home() {
         </button>
       </div>
 
-      {/* POPUP */}
       {open && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 text-neutral-800 shadow-xl">
@@ -121,7 +115,6 @@ export default function Home() {
                   setTasks([newTask, ...tasks]);
 
                   setOpen(false);
-
                   setName("");
                   setPhone("");
                   setAction("");
@@ -141,16 +134,14 @@ export default function Home() {
 
 function Column({ title, tasks }: any) {
   return (
-    <div className="min-h-[220px] rounded-2xl bg-white p-4 shadow text-neutral-800">
+    <div className="min-h-[220px] rounded-2xl bg-white p-4 text-neutral-800 shadow">
       <h2 className="mb-4 font-bold text-neutral-900">{title}</h2>
 
       <div className="space-y-3">
         {tasks.length === 0 ? (
           <div className="h-24 rounded-xl border border-dashed border-neutral-200 bg-neutral-50" />
         ) : (
-          tasks.map((task: any) => (
-            <Card key={task.id} task={task} />
-          ))
+          tasks.map((task: any) => <Card key={task.id} task={task} />)
         )}
       </div>
     </div>
@@ -161,10 +152,10 @@ function Card({ task }: any) {
   return (
     <div className="rounded-lg border bg-neutral-50 p-3 text-neutral-800">
       <p className="font-bold text-neutral-900">{task.name}</p>
-<p className="text-[11px] uppercase tracking-wide text-neutral-500">
-  {task.status || "prospect"}
-</p>
-<p className="text-sm text-neutral-700">{task.action}</p>
+      <p className="text-[11px] uppercase tracking-wide text-neutral-500">
+        {task.status || "prospect"}
+      </p>
+      <p className="text-sm text-neutral-700">{task.action}</p>
       <p className="text-xs text-neutral-500">{task.time}</p>
 
       <div className="mt-2 flex gap-2">
